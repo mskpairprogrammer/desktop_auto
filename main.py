@@ -1,3 +1,13 @@
+
+import os
+import requests
+import numpy as np
+from datetime import date
+from ai_analysis import GoogleAIAnalyzer
+
+import pandas as pd
+from advanced_analysis import advanced_stock_analysis
+
 #!/usr/bin/env python3
 """
 Desktop Auto Project - TradingView Automation for 4 Separate Windows

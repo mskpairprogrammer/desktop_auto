@@ -1,3 +1,23 @@
+def get_gemini_quant_prompt(symbol: str, today: str) -> str:
+    """Return the Gemini quant analysis prompt for a given symbol and date."""
+    return f"""
+You are a quantitative finance expert. For the stock symbol {symbol},  perform the following analyses 
+and avoid any hallcucinations:
+
+1. Hidden Markov Model (HMM):
+    - Identify the most likely regime (bullish, bearish, sideways) for the most recent available date.
+    - Briefly describe the regime characteristics.
+2. GARCH(1,1) Volatility Scan:
+    - Estimate the most recent volatility and comment on any recent volatility spikes or drops.
+3. Z-Score:
+    - Calculate the Z-score of the latest closing price relative to the last 90 days.
+    - Interpret if the price is unusually high or low.
+4. Fractal Correlations:
+    - Identify any visible fractal or self-similar patterns in the price series.
+5. Perform a Monte Carlo Simulation to estimate the probability of stock  hitting the "Fractal high and low"
+
+If you are not 100% certain about a specific fact or figure, say 'I am uncertain' or 'I don't know' rather than guessing. Do not make up or guess any data or results.
+"""
 """
 Configurable AI Prompts for Trading Analysis
 Edit these prompts to customize AI analysis behavior

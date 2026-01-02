@@ -310,6 +310,30 @@ class PerplexityAnalyzer:
             
             logger.info(f"Combined analysis report saved: {report_path}")
             print(f"   [REPORT] Saved to: {os.path.basename(report_path)}")
+
+            # --- New logic: Copy to all_analysis folder with unique filename ---
+            symbol = None
+            for image_path in screenshot_data.values():
+                if image_path:
+                    base = os.path.basename(image_path)
+                    if '_' in base:
+                        symbol = base.split('_')[0]
+                        break
+            if not symbol:
+                symbol = 'unknown'
+
+
+            # Use ALL_ANALYSIS_DIR env variable if set, else default to previous path
+            all_analysis_dir = os.getenv('ALL_ANALYSIS_DIR', r"C:/Users/senth/OneDrive/Documents/data/all_analysis")
+            ensure_directory_exists(all_analysis_dir)
+
+            dest_filename = f"{symbol}_combined_analysis_latest.txt"
+            dest_path = os.path.join(all_analysis_dir, dest_filename)
+
+            import shutil
+            shutil.copy2(report_path, dest_path)
+            logger.info(f"Copied analysis report to: {dest_path}")
+
             return report_path
             
         except Exception as e:
