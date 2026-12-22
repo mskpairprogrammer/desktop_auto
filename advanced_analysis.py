@@ -13,7 +13,7 @@ def advanced_stock_analysis():
     analyzer = GoogleAIAnalyzer(google_api_key)
     today = date.today().isoformat()
 
-    all_analysis_dir = os.getenv('ALL_ANALYSIS_DIR', r"C:/Users/senth/OneDrive/Documents/data/all_analysis")
+    all_analysis_dir = os.getenv('ALL_ANALYSIS_DIR', os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "data", "all_analysis"))
     if not os.path.exists(all_analysis_dir):
         os.makedirs(all_analysis_dir, exist_ok=True)
 
