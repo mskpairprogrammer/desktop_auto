@@ -323,8 +323,8 @@ class PerplexityAnalyzer:
                 symbol = 'unknown'
 
 
-            # Use ALL_ANALYSIS_DIR env variable if set, else default to previous path
-            all_analysis_dir = os.getenv('ALL_ANALYSIS_DIR', r"C:/Users/senth/OneDrive/Documents/data/all_analysis")
+            # Use ALL_ANALYSIS_DIR if set, else OneDrive\Documents\data\all_analysis in your home folder
+            all_analysis_dir = os.getenv('ALL_ANALYSIS_DIR', os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "data", "all_analysis"))
             ensure_directory_exists(all_analysis_dir)
 
             dest_filename = f"{symbol}_combined_analysis_latest.txt"

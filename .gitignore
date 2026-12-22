@@ -75,3 +75,6 @@ screenshots/
 logs/
 temp/
 output/
+
+# Run log
+desktop_auto.log

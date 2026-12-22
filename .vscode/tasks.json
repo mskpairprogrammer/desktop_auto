@@ -4,7 +4,7 @@
 		{
 			"label": "Run Python Script",
 			"type": "shell",
-			"command": "C:/Users/senth/OneDrive/Documents/desktop_auto/.venv/Scripts/python.exe",
+			"command": "${workspaceFolder}/.venv/Scripts/python.exe",
 			"args": [
 				"main.py"
 			],
